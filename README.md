@@ -15,6 +15,8 @@ The long-duration limit is taken first. Both rates below refer to the same optic
 | Rényi-2 | $`\sqrt{F\ell}`$ | Wiseman’s two-copy purity calculation |
 | Von Neumann | $`(\pi/2)\sqrt{F\ell}`$ | Matching upper and lower bounds on the full field entropy |
 
+For example, at a flux of one trillion photons per second and an angular-frequency linewidth of 10,000 per second (about 1.59 kHz in ordinary frequency), the leading value is 157 million nats per second, or 0.000157 nats per emitted photon. Counting photons alone gives the same Poisson statistics at any linewidth.
+
 ## Where the coefficient comes from
 
 In a coherent beam, the photon arrival times in the number basis have a Poisson distribution. Two possible arrival records acquire different phases along a given laser trajectory. Averaging their relative phase gives a kernel that can also be realized by overlaps between auxiliary coherent states. The auxiliary mixture has exactly the same nonzero eigenvalues as the optical field. Its mode variances give an upper bound on entropy. For the reverse bound, a Poisson central limit theorem shows that the modes contributing the leading entropy actually approach their Gaussian limits. The [model and spectral identity](science/beam-state.md), [upper bound](science/entropy-upper-bound.md), and [matching lower bound](science/entropy-lower-bound.md) give the argument in order.

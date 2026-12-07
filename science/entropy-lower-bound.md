@@ -29,7 +29,7 @@ A_j=\frac{\sqrt{\ell}}{\omega_j}
    \int_0^L u_j(t)\,[d\Pi(t)-F\,dt].
 ```
 
-Centering leaves all overlap differences unchanged. These coordinates define a square-summable amplitude almost surely, as $`\sum_j\mathbb E |A_j|^2=\sum_j F\ell/\omega_j^2<\infty`$. Each configuration labels a pure product coherent state in this mode basis. Its first $`m`$ modes have entropy zero conditional on the configuration. Thus the Holevo information of that ensemble on the first $`m`$ modes is their mixture entropy. Monotonicity of Holevo information under partial trace gives $`S_{\rm br}(L)\ge S(\sigma_{{\rm br},m})`$ for this marginal. Equivalently, the discarded modes have nonnegative conditional entropy for this separable mixture. The bridge entropy is finite by the Gaussian upper-bound argument with the integer frequencies above. [Finite-time Gram representation](beam-state.md)
+Centering leaves all overlap differences unchanged. These coordinates define a square-summable amplitude almost surely, as $`\sum_j\mathbb E |A_j|^2=\sum_j F\ell/\omega_j^2\lt\infty`$. Each configuration labels a pure product coherent state in this mode basis. Its first $`m`$ modes have entropy zero conditional on the configuration. Thus the Holevo information of that ensemble on the first $`m`$ modes is their mixture entropy. Monotonicity of Holevo information under partial trace gives $`S_{\rm br}(L)\ge S(\sigma_{{\rm br},m})`$ for this marginal. Equivalently, the discarded modes have nonnegative conditional entropy for this separable mixture. The bridge entropy is finite by the Gaussian upper-bound argument with the integer frequencies above. [Finite-time Gram representation](beam-state.md)
 
 ## The many-photon limit at fixed scaled duration
 

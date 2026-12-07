@@ -52,10 +52,12 @@ The initial-phase overhead vanishes per unit time. For convergence of the midpoi
 To compute the constant, write $`n(u)=(\sqrt{1+u^{-2}}-1)/2`$. Integration by parts replaces $`g(n(u))`$ by $`-u n'(u)\log[(n(u)+1)/n(u)]`$ under the integral. The endpoint terms vanish by the preceding estimates. Under $`u=\sinh t`$ the logarithm becomes $`2t`$, which gives
 
 ```math
+\begin{aligned}
 \int_0^\infty h(1/u)\,du
-=\int_0^\infty\frac{t}{\sinh t}\,dt
-=2\sum_{k=0}^{\infty}\frac{1}{(2k+1)^2}
+&=\int_0^\infty\frac{t}{\sinh t}\,dt \\
+&=2\sum_{k=0}^{\infty}\frac{1}{(2k+1)^2}
 =\frac{\pi^2}{4}.
+\end{aligned}
 ```
 
 The series follows by expanding $`1/\sinh t`$ into positive exponentials and integrating term by term. Thus $`s_1\le(\pi/2)\sqrt{F\ell}`$ at every positive $`F,\ell`$. Equality to leading order requires a lower bound on the entropy of the correlated Poisson mixture itself. [Matching lower bound](entropy-lower-bound.md)

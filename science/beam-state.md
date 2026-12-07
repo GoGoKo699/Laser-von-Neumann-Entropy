@@ -25,12 +25,12 @@ Here $`W`$ is standard real Brownian motion. A known carrier frequency has been 
 
 ```math
 s_1=\lim_{T\to\infty}\frac{S(\rho_T)}{T},
-\qquad S(\rho)=-\operatorname{Tr}(\rho\log\rho).
+\qquad S(\rho)=-\mathrm{Tr}(\rho\log\rho).
 ```
 
 ## Where the photon-count fluctuations enter
 
-A configuration $`x`$ is a finite unordered set of photon times in the interval. Denote the law of a rate-$`F`$ Poisson configuration by $`P_F`$. In the ordered sector $`0<t_1<\cdots<t_n<T`$ its density is $`e^{-FT}F^n`$ with respect to Lebesgue measure. The sector $`n=0`$ is included. The squared configuration amplitudes of the zero-phase coherent field give exactly this law. Dividing every Fock wavefunction by that positive coherent amplitude implements a unitary change to $`L^2(P_F)`$. In this representation the zero-phase vector is the constant function one, and the conditional field has wavefunction
+A configuration $`x`$ is a finite unordered set of photon times in the interval. Denote the law of a rate-$`F`$ Poisson configuration by $`P_F`$. In the ordered sector $`0\lt t_1\lt\cdots\lt t_n\lt T`$ its density is $`e^{-FT}F^n`$ with respect to Lebesgue measure. The sector $`n=0`$ is included. The squared configuration amplitudes of the zero-phase coherent field give exactly this law. Dividing every Fock wavefunction by that positive coherent amplitude implements a unitary change to $`L^2(P_F)`$. In this representation the zero-phase vector is the constant function one, and the conditional field has wavefunction
 
 ```math
 \psi_\phi(x)=\exp\!\left(i\sum_{t\in x}\phi(t)\right).
