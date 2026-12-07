@@ -1,0 +1,18 @@
+# Von Neumann entropy flow of a laser beam
+
+An ideal constant-flux coherent field with Wiener phase diffusion has a von Neumann entropy rate asymptotic to (π/2)√(Fℓ) nats per second. Take long observation at fixed flux F and linewidth ℓ, then high coherence F/ℓ → ∞.
+
+## Scientific route
+
+- [Overview](README.md) — physical question, result and order of limits.
+- [Beam state](science/beam-state.md) — continuous temporal modes, phase averaging, photon configurations and the isospectral auxiliary state.
+- [Entropy upper bound](science/entropy-upper-bound.md) — Poisson variances, Gaussian extremality and the coefficient integral.
+- [Entropy lower bound](science/entropy-lower-bound.md) — block conditioning, the finite-mode central limit and the removal of cutoffs.
+- [Prior work](references/RELATED_WORK.md) — what the earlier purity result measures and which parts of the argument are inherited.
+- [Bibliography](references/references.bib) — citable sources.
+
+## Learning and reproduction
+
+- [Gaussian quantum information bridge](learning/GAUSSIAN_BRIDGE.md) — notation, overlap, covariance and entropy.
+- [Thirty milestones](learning/MILESTONES.md) — prerequisites and understanding targets.
+- [Verification](verification/README.md) — reproducible checks and their limits.
