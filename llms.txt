@@ -1,6 +1,6 @@
 # Von Neumann entropy flow of a laser beam
 
-An ideal constant-flux coherent field with Wiener phase diffusion has a von Neumann entropy rate asymptotic to (π/2)√(Fℓ) nats per second. Take long observation at fixed flux F and linewidth ℓ, then high coherence F/ℓ → ∞.
+An ideal constant-flux coherent field with Wiener phase diffusion has a von Neumann entropy rate asymptotic to (π/2)√(Fℓ) nats per second. Take long observation at fixed flux F and linewidth ℓ, then high coherence F/ℓ → ∞. For stationary low-pass OU frequency noise at fixed κ,D, the rate instead grows as 1.198140234736(FD)^(1/4); the uniform crossover is s/b = J(τ)+o(1) as F/b → ∞, with b²(b²+κ²)=4FD and τ=b²/(b²+κ²). The colored model matches long-time phase variance rate ℓ=D/κ², not necessarily optical linewidth.
 
 ## Scientific route
 
@@ -8,6 +8,7 @@ An ideal constant-flux coherent field with Wiener phase diffusion has a von Neum
 - [Beam state](science/beam-state.md) — continuous temporal modes, phase averaging, photon configurations and the isospectral auxiliary state.
 - [Entropy upper bound](science/entropy-upper-bound.md) — Poisson variances, Gaussian extremality and the coefficient integral.
 - [Entropy lower bound](science/entropy-lower-bound.md) — block conditioning, the finite-mode central limit and the removal of cutoffs.
+- [Colored frequency noise](science/colored-frequency.md) — model, sharp fourth-order covariance law, phase-and-frequency bridges, uniform crossover and scope.
 - [Prior work](references/RELATED_WORK.md) — what the earlier purity result measures and which parts of the argument are inherited.
 - [Bibliography](references/references.bib) — citable sources.
 

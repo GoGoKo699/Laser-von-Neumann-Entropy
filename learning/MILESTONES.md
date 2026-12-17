@@ -1,6 +1,6 @@
 # Thirty milestones for understanding laser entropy flow
 
-The first 12 milestones build the physical model from one oscillator to a stationary beam with phase memory. The remaining 18 follow the argument from individual photon histories through the two entropy bounds to their common coefficient. The Gaussian review supplies oscillator physics. The project supplies the continuum representation, limit argument and laser result. A [worked example and notation guide](GAUSSIAN_BRIDGE.md) accompany the map.
+The first 12 milestones build the physical model from one oscillator to a stationary beam with phase memory. The remaining 18 connect photon histories, Wiener entropy bounds and the colored-frequency extension, because the latter changes the source covariance but inherits the oscillator and Poisson arguments. The Gaussian review supplies oscillator physics. The project supplies the continuum representation, limit argument and laser result. A [worked example and notation guide](GAUSSIAN_BRIDGE.md) accompany the map.
 
 ## Background and preliminaries
 
@@ -22,7 +22,7 @@ Use M01 and M03 to distinguish a beam conditioned on one phase history from its 
 
 ### M05 · How is the linewidth encoded in phase memory?
 
-Starting from M02 and M04, convert independent Gaussian phase increments of variance $`\ell\Delta t`$ into a first-order coherence factor $`\exp(-\ell\Delta t/2)`$. This fixes the diffusion convention and the temporal correlations of the source. [Beam model](../science/beam-state.md)
+Starting from M02 and M04, convert independent Gaussian phase increments of variance $`\ell\Delta t`$ into a first-order coherence factor $`\exp(-\ell\Delta t/2)`$. This fixes the diffusion convention and the temporal correlations of the source. [Beam model](../science/beam-state.md) For the colored source, distinguish the long-time phase variance rate $`\ell=D/\kappa^2`$ from the optical FWHM, and compare its quadratic short-time phase variance with the Wiener law. [Colored source](../science/colored-frequency.md#model-and-theorem)
 
 ### M06 · Why can a purity calculation leave an entropy question open?
 
@@ -30,7 +30,7 @@ Use the eigenvalues of the M04 mixture to compare $`-\ln\mathrm{Tr}\rho^2`$ with
 
 ### M07 · What can the units of an entropy flow tell us?
 
-Using M02, M05 and M06, distinguish $`F/\ell`$, a dimensionless measure of coherence, from $`\sqrt{F\ell}`$, a rate. Expressing the entropy in nats or multiplying by Boltzmann's constant changes its units. Dimensional analysis alone leaves the dependence on $`F/\ell`$ undetermined. [Beam model](../science/beam-state.md)
+Using M02, M05 and M06, distinguish $`F/\ell`$, a dimensionless measure of coherence, from $`\sqrt{F\ell}`$, a rate. Expressing the entropy in nats or multiplying by Boltzmann's constant changes its units. Dimensional analysis alone leaves the dependence on $`F/\ell`$ undetermined. [Beam model](../science/beam-state.md) In the colored source, identify the extra frequency scale $`\kappa`$ and explain why matching $`\ell`$ cannot fix the entropy rate. [Colored source](../science/colored-frequency.md#model-and-theorem)
 
 ### M08 · How can a different quantum system have the same entropy?
 
@@ -46,11 +46,11 @@ From M06 and M09, find the symplectic eigenvalue of a one-mode covariance and it
 
 ### M11 · What information passes between successive time blocks?
 
-Use M02 and M05 to separate the random phase at a boundary from the fluctuations inside each interval. Conditioning on both endpoint phases gives a Brownian bridge. The bridge fluctuations on disjoint blocks are then independent, although the unconditioned optical blocks can be correlated. [Conditional blocks](../science/entropy-lower-bound.md)
+Use M02 and M05 to separate the random phase at a boundary from the fluctuations inside each interval. Conditioning on both endpoint phases gives a Brownian bridge. The bridge fluctuations on disjoint blocks are then independent, although the unconditioned optical blocks can be correlated. [Conditional blocks](../science/entropy-lower-bound.md) For OU frequency noise, the frequency itself is a second Markov memory variable: phase **and** frequency at the boundaries are needed for conditional independence. [Colored bridges](../science/colored-frequency.md#lower-bound-using-independent-phase-and-frequency-bridges)
 
 ### M12 · What precise limit describes the outgoing beam?
 
-Combine M03–M07 and M11. Specify a constant-flux beam, its unobserved Wiener phase, the reduced state on a finite duration and its stationary entropy per time. First send duration to infinity at fixed flux and linewidth, then increase their ratio. This defines the quantity to which both proof routes must converge. [Beam model](../science/beam-state.md)
+Combine M03–M07 and M11. Specify a constant-flux beam, its unobserved Wiener phase, the reduced state on a finite duration and its stationary entropy per time. First send duration to infinity at fixed flux and linewidth, then increase their ratio. This defines the quantity to which both proof routes must converge. [Beam model](../science/beam-state.md) Specify the analogous stationary colored beam, taking duration to infinity first at fixed positive parameters; the later high-photon condition is $`F/b\to\infty`$. [Colored theorem](../science/colored-frequency.md#model-and-theorem)
 
 ## Narrative and innovation
 
@@ -64,7 +64,7 @@ Following M13, consider the contribution of a phase increment at time $`u`$. It 
 
 ### M15 · How can the optical kernel become an oscillator overlap?
 
-Match the variance in M14 to the squared distance between two auxiliary real amplitude functions. Apply M08 to the whole family indexed by photon configurations. The resulting mixture of coherent auxiliary states has the same positive spectrum as the pinned optical state. [Exact representation](../science/beam-state.md)
+Match the variance in M14 to the squared distance between two auxiliary real amplitude functions. Apply M08 to the whole family indexed by photon configurations. The resulting mixture of coherent auxiliary states has the same positive spectrum as the pinned optical state. [Exact representation](../science/beam-state.md) Extend the same overlap argument to any finite-interval Gaussian phase covariance, using its eigenfunctions as auxiliary amplitude coordinates. [Colored Gram representation](../science/colored-frequency.md#exact-covariance-to-entropy-reduction)
 
 ### M16 · What does an unknown initial phase cost?
 
@@ -76,7 +76,7 @@ In the M15 ensemble, subtract the deterministic mean trajectory and reverse time
 
 ### M18 · Which temporal modes resolve that covariance?
 
-Turn the integral eigenproblem of M17 into a second-order boundary-value problem. A pinned end and a free end give half-integer frequencies. The inverse-square mode variances tell us which fluctuations carry appreciable entropy. [Upper-bound spectrum](../science/entropy-upper-bound.md)
+Turn the integral eigenproblem of M17 into a second-order boundary-value problem. A pinned end and a free end give half-integer frequencies. The inverse-square mode variances tell us which fluctuations carry appreciable entropy. [Upper-bound spectrum](../science/entropy-upper-bound.md) For the colored analogue, use the OU control equation to derive a fourth-order covariance precision form, and use finite-codimension interlacing with simply supported sine modes rather than claiming the actual eigenfunctions are sines. [Colored precision](../science/colored-frequency.md#fourth-order-covariance-precision-and-eigenvalue-bounds)
 
 ### M19 · How do modewise bounds control the exact field?
 
@@ -88,23 +88,23 @@ Use M18–M19 to estimate the tail: the mode variances decrease quadratically in
 
 ### M21 · Where does the upper coefficient come from?
 
-Using M07, M19 and M20, turn the long-interval sum into an integral over temporal frequencies. Rescale the frequencies, evaluate the dimensionless integral and track the mode density. This yields an upper rate of $`(\pi/2)\sqrt{F\ell}`$ in nats per time. [Integral calculation](../science/entropy-upper-bound.md) · [Numerical checks](../verification/README.md)
+Using M07, M19 and M20, turn the long-interval sum into an integral over temporal frequencies. Rescale the frequencies, evaluate the dimensionless integral and track the mode density. This yields an upper rate of $`(\pi/2)\sqrt{F\ell}`$ in nats per time. [Integral calculation](../science/entropy-upper-bound.md) · [Numerical checks](../verification/README.md) For the colored precision spectrum, identify the bandwidth $`b^2(b^2+\kappa^2)=4FD`$, rescale by $`b`$, and relate the upper comparison to $`J(\tau)`$. [Colored upper bound](../science/colored-frequency.md#fourth-order-covariance-precision-and-eigenvalue-bounds)
 
 ### M22 · How can correlated blocks give a lower bound?
 
-Use M11, M12 and M16 to condition on unwrapped boundary phases. Concavity bounds the entropy of their mixture from below by the average conditional entropy. The conditional interior states factor across blocks, and their known mean phases give removable rotations. [Bridge conditioning](../science/entropy-lower-bound.md)
+Use M11, M12 and M16 to condition on unwrapped boundary phases. Concavity bounds the entropy of their mixture from below by the average conditional entropy. The conditional interior states factor across blocks, and their known mean phases give removable rotations. [Bridge conditioning](../science/entropy-lower-bound.md) Apply M11 to the colored model to understand the clamped bridge and why revealing both endpoints is only a mathematical conditional-entropy argument. [Phase-and-frequency bridges](../science/colored-frequency.md#lower-bound-using-independent-phase-and-frequency-bridges)
 
 ### M23 · Why do lower-bound frequencies differ from upper-bound frequencies?
 
-Use M18 and M22 to translate the two pinned endpoints of a bridge into Dirichlet boundary conditions. Integer sine frequencies replace the half-integer list. Both lists acquire the same density as the scaled block length grows. [Bridge modes](../science/entropy-lower-bound.md)
+Use M18 and M22 to translate the two pinned endpoints of a bridge into Dirichlet boundary conditions. Integer sine frequencies replace the half-integer list. Both lists acquire the same density as the scaled block length grows. [Bridge modes](../science/entropy-lower-bound.md) For the clamped colored bridge, compare the fourth-order spectrum to the sine spectrum by imposing two extra derivative constraints; interlacing loses only two modes in the lower comparison. [Colored bridge spectrum](../science/colored-frequency.md#lower-bound-using-independent-phase-and-frequency-bridges)
 
 ### M24 · Which block length tests sharpness?
 
-Combine M07, M21 and M22 by setting $`L=K/(2\sqrt{F\ell})`$. At fixed $`K`$ the mean count $`FL=(K/2)\sqrt{F/\ell}`$ diverges with coherence. This places many photons in a block whose rescaled frequencies stay fixed. [Block scaling](../science/entropy-lower-bound.md)
+Combine M07, M21 and M22 by setting $`L=K/(2\sqrt{F\ell})`$. At fixed $`K`$ the mean count $`FL=(K/2)\sqrt{F/\ell}`$ diverges with coherence. This places many photons in a block whose rescaled frequencies stay fixed. [Block scaling](../science/entropy-lower-bound.md) For the colored source set $`L=K/b`$, so $`FL=KF/b`$ grows in the theorem's regime even if $`\tau`$ varies. [Colored block scaling](../science/colored-frequency.md#lower-bound-using-independent-phase-and-frequency-bridges)
 
 ### M25 · Why do finitely many projected counts become Gaussian?
 
-Apply M03 and M24 to the centered Poisson integral for a fixed combination of the M23 modes. Individual count contributions become small. The quadratic term of the log characteristic function survives, and orthogonality diagonalizes the limiting covariance. This yields joint Gaussian convergence for the chosen modes. [Poisson limit](../science/entropy-lower-bound.md)
+Apply M03 and M24 to the centered Poisson integral for a fixed combination of the M23 modes. Individual count contributions become small. The quadratic term of the log characteristic function survives, and orthogonality diagonalizes the limiting covariance. This yields joint Gaussian convergence for the chosen modes. [Poisson limit](../science/entropy-lower-bound.md) In the colored model the mode shapes may depend on noise parameters. Explain why an $`H^1`$ bound uniform in the crossover parameter controls the Poisson characteristic-function remainder. [Colored Poisson convergence](../science/colored-frequency.md#lower-bound-using-independent-phase-and-frequency-bridges)
 
 ### M26 · What transfers classical convergence to optical entropy?
 
@@ -116,12 +116,12 @@ From M15 and M26, recognize that each environment trajectory factors into pure c
 
 ### M28 · In what order can the cutoffs be removed?
 
-Join M20–M27. At fixed scaled block length and mode count, take the high-coherence limit. Increase the retained mode count, then let the scaled block length grow. Relate the resulting sum to the same integral as in M21. This closes the gap left by Gaussian extremality. [Lower-bound limit](../science/entropy-lower-bound.md)
+Join M20–M27. At fixed scaled block length and mode count, take the high-coherence limit. Increase the retained mode count, then let the scaled block length grow. Relate the resulting sum to the same integral as in M21. This closes the gap left by Gaussian extremality. [Lower-bound limit](../science/entropy-lower-bound.md) For the colored crossover, apply the same order using the two-mode shifted sine sum and continuity of $`J(\tau)`$ even when parameters vary. [Colored limit](../science/colored-frequency.md#lower-bound-using-independent-phase-and-frequency-bridges)
 
-### M29 · What would the two entropy laws predict for the same beam?
+### M29 · Why do two matched-diffusion beams have different entropy flows?
 
-Using M06, M07 and M28, compare Wiseman's leading Rényi-2 rate $`\sqrt{F\ell}`$ with the leading von Neumann rate $`(\pi/2)\sqrt{F\ell}`$. Both use the same linewidth convention. Their ratio approaches $`\pi/2`$ at high coherence. The finite-flux ratio requires additional information. [Research comparison](https://arxiv.org/abs/2512.01230v3) · [Theorem and assumptions](../science/beam-state.md)
+Using M06, M07, M21 and M28, distinguish Wiseman's Wiener-beam Rényi-2 rate $`\sqrt{F\ell}`$ from the von Neumann rate $`(\pi/2)\sqrt{F\ell}`$. Then compare the latter with $`C_4(FD)^{1/4}`$ for a fixed-bandwidth OU frequency source, matching $`\ell=D/\kappa^2`$. These beams share Poisson photon-count statistics and long-time phase-variance rate but need not share optical line shapes. Their von Neumann entropy-rate ratio tends to zero for the colored beam at high flux. [Wiener comparison](https://arxiv.org/abs/2512.01230v3) · [Colored constants](../science/colored-frequency.md#constants-and-physical-consequence)
 
-### M30 · How can a non-Gaussian beam have this exact leading coefficient?
+### M30 · How does source covariance determine the crossover without Gaussianizing the whole field?
 
-Synthesize M12, M15, M21 and M28–M29. The optical field admits an exact auxiliary Poisson representation. Its covariance gives a global upper bound, and high occupancy makes enough auxiliary modes jointly Gaussian to attain that bound to leading order. Locate each use of constant flux, Wiener increments, phase averaging and the order of limits before applying the result to a different source. [Beam model](../science/beam-state.md) · [Upper bound](../science/entropy-upper-bound.md) · [Matching lower bound](../science/entropy-lower-bound.md)
+Synthesize M12, M15, M21 and M28–M29. The exact Poisson Gram representation underlies both laws; Gaussian maximum entropy gives their upper bounds and finite-mode Poisson limits close the lower bounds. Identify the additional colored-noise steps: fourth-order precision, finite-codimension interlacing, independent clamped bridges and uniform finite-mode convergence. Locate the two asymptotic regimes of $`s_1/b=J(\tau)+o(1)`$ and the conditions under which adding a white floor or amplitude noise would invalidate the specified model. [Wiener proof](../science/entropy-lower-bound.md) · [Colored theorem](../science/colored-frequency.md)
