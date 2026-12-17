@@ -44,3 +44,25 @@ After reversing time, the auxiliary displacements are centered Poisson *running*
 Why is this bound sharp? Examine an interval of duration proportional to $`1/\sqrt{F\ell}`$. It contains a mean number of photons proportional to $`\sqrt{F/\ell}`$, which diverges at high coherence. On any fixed set of smooth temporal modes, the centered, rescaled Poisson counts approach a joint Gaussian distribution. That supplies the missing direction of the entropy comparison. Conditioning at block boundaries accounts for the phase memory between adjacent intervals. The [lower-bound proof](../science/entropy-lower-bound.md) takes the bright-source limit at fixed scaled block length and finite mode count, then removes the cutoffs.
 
 For fixed positive $`F`$ and $`\ell`$, first take the long-duration entropy per time. In the subsequent high-coherence limit $`F/\ell\to\infty`$, this flow divided by $`\sqrt{F\ell}`$ tends to $`\pi/2`$ in nats. The corresponding leading Rényi-2 coefficient for this beam is 1. A purity measurement gives access to the latter entropy. The von Neumann coefficient uses information from the full eigenvalue distribution. [Wiseman's laser model and Rényi-2 calculation](https://arxiv.org/abs/2512.01230v3) · [30-milestone map](MILESTONES.md)
+
+
+## What changes when frequency noise has memory?
+
+The oscillator formula from the same Gaussian review stays unchanged. The difference is physical: for Wiener phase noise the instantaneous frequency is white, while a stationary OU frequency is correlated over a time $`1/\kappa`$. Its variance is $`D/(2\kappa)`$. Over a duration $`t`$ the accumulated phase variance is
+
+```math
+\ell\left(t-\frac{1-e^{-\kappa t}}{\kappa}\right),\qquad
+\ell=D/\kappa^2.
+```
+
+At long times the variance grows at rate $`\ell`$; at short times its leading term is $`D t^2/(2\kappa)`$. This differentiability changes the covariance spectrum: the high-frequency precision is proportional to the fourth power of frequency instead of the second power. It is a change in the noisy source, not in the Gaussian entropy formula. No measurement of phase or frequency is needed.
+
+The auxiliary covariance eigenvalues at bulk angular frequency $`\omega`$ are represented by the comparison spectrum $`FD/[\omega^2(\omega^2+\kappa^2)]`$. The proof uses sine modes to bound the actual precision spectra, not an assumption that the pinned or clamped modes are exactly sines. The function $`h`$ derived from the review thus samples a new band: the frequency $`b`$ at which four times the comparison variance equals one satisfies
+
+```math
+b^2(b^2+\kappa^2)=4FD.
+```
+
+When $`b/\kappa`$ is small, this recovers the Wiener scale $`2\sqrt{F\ell}`$. When $`b/\kappa`$ is large, it behaves as $`(4FD)^{1/4}`$. For example, increasing $`F`$ sixteenfold at fixed $`\kappa,D`$ multiplies the asymptotic colored flow by two rather than four, despite retaining the same long-time diffusion rate.
+
+For the lower bound, conditioning only on the phase at a boundary no longer separates blocks: the frequency is a second memory variable. Conditioning both phase and frequency gives a clamped bridge. Comparing its precision to the simpler sine spectrum costs just two modes, whose per-time effect disappears; the Gaussian limit still follows from the many photons in a scaled block. Read the [uniform crossover proof](../science/colored-frequency.md) for these new covariance and block arguments, and the [30 milestones](MILESTONES.md) for how they connect to the oscillator foundations. The selected Gaussian review supplies the mode entropy, not the colored spectrum or the entropy-rate result.
