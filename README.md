@@ -1,61 +1,93 @@
 # Von Neumann entropy flow of a laser beam
 
-How much quantum entropy does an ideal laser emit each second? Even at perfectly constant intensity, a wandering phase makes the state of the outgoing light mixed. For a coherent beam with Wiener phase diffusion, its photon flux and linewidth fix its leading von Neumann entropy flow. A finite frequency-noise correlation time changes even the flux exponent.
+**Can the spectrum of a laser determine how much quantum entropy it emits each second?** No. Two constant-flux coherent beams with identical Lorentzian spectra and identical direct photon-counting statistics can carry parametrically different quantum entropy. Even among Gaussian phase processes, the frequency-noise structure determines the entropy exponent and its crossover.
 
-## Wiener phase diffusion
+The field is a mixture of coherent states conditioned on an unknown phase trajectory. Photon flux $`F`$ is fixed. We take duration to infinity first, then the stated high-flux or high-coherence limit. The entropy rates $`s_1`$ (von Neumann) and $`s_2`$ (Rényi-2) use natural logarithms.
 
-Let $`F`$ be the photon flux and $`\ell`$ the angular-frequency linewidth, normalized so that the phase variance accumulated in time $`t`$ is $`\ell t`$. Write $`s_1`$ for the von Neumann entropy of a long temporal segment divided by its duration, using natural logarithms. Then
+## Identical Lorentzian spectra
+
+Compare a Wiener phase of variance $`\ell t`$ with a Poisson stream of instantaneous $`\pi`$ phase flips at rate $`\lambda`$. Setting $`\ell=4\lambda`$ makes their first-order coherence functions identical:
 
 ```math
-\lim_{F/\ell\to\infty}\frac{s_1(F,\ell)}{\sqrt{F\ell}}=\frac{\pi}{2}.
+G^{(1)}(t,s)=F e^{-2\lambda|t-s|}.
 ```
 
-The long-duration limit is taken first. Both Wiener rates below refer to the same optical field. Multiplication by Boltzmann’s constant converts nats per second to physical entropy per second.
+They have the same angular-frequency linewidth and the same rate-$`F`$ Poisson photon counts. Yet at $`F/\lambda\to\infty`$:
 
-| Entropy per unit time | Leading high-coherence value | How it is obtained |
+| Source | Von Neumann entropy flow | Rényi-2 entropy flow |
 | --- | --- | --- |
-| Rényi-2 | $`\sqrt{F\ell}`$ | Wiseman’s two-copy purity calculation |
-| Von Neumann | $`(\pi/2)\sqrt{F\ell}`$ | Matching upper and lower bounds on the full field entropy |
+| Wiener | $`\pi\sqrt{F\lambda}\,[1+o(1)]`$ | $`2\sqrt{F\lambda}\,[1+o(1)]`$ |
+| Telegraph phase flips | $`\lambda\log(F/\lambda)+O(\lambda)`$ | $`2\lambda+o(\lambda)`$ |
 
-For example, at a flux of one trillion photons per second and an angular-frequency linewidth of 10,000 per second (about 1.59 kHz in ordinary frequency), the leading value is 157 million nats per second, or 0.000157 nats per emitted photon. Counting photons alone gives the same Poisson statistics at any linewidth.
-
-## Colored frequency noise
-
-For stationary Ornstein–Uhlenbeck frequency noise, the phase is the integral of the instantaneous frequency:
+The [telegraph theorem](science/telegraph-phase.md) proves the logarithmic law with additive error $`O(\lambda)`$ and the following exact purity rate at every positive flux and flip rate:
 
 ```math
-d\nu=-\kappa\nu\,dt+\sqrt{D}\,dW,\qquad d\phi=\nu\,dt.
+s_{2,\pi}=2\lambda+2F-2\sqrt{\lambda^2+F^2}.
 ```
 
-The correlation time is $`1/\kappa`$, and $`\ell=D/\kappa^2`$ is the long-time phase-increment variance per unit time (not necessarily the optical linewidth). At fixed positive $`\kappa,D`$ and increasing flux,
+The von Neumann-to-Rényi-2 rate ratio for Wiener noise tends to $`\pi/2`$. For the telegraph source it instead grows without bound. Its entropy is primarily set by the increasing temporal resolution of a finite rate of phase jumps.
+
+## Gaussian phase noise and its crossovers
+
+For Wiener phase diffusion alone,
+
+```math
+s_1\sim\frac{\pi}{2}\sqrt{F\ell}.
+```
+
+This establishes the von Neumann coefficient on the same beam for which [Wiseman](https://arxiv.org/abs/2512.01230v3) derived the Rényi-2 coefficient one. For example, one trillion photons per second and an angular-frequency linewidth of 10,000 per second give the leading von Neumann rate 157 million nats per second, or 0.000157 nats per photon.
+
+Stationary Ornstein–Uhlenbeck frequency noise, $`d\nu=-\kappa\nu\,dt+\sqrt D\,dW`$, with $`d\phi=\nu\,dt`$, instead has the fixed-parameter high-flux rate
 
 ```math
 s_1\sim 1.198140234736\,(FD)^{1/4}.
 ```
 
-Consequently two constant-flux beams with the same long-time phase diffusion rate can have parametrically different entropy flow.
+Here the long-time phase-increment variance rate $`D/\kappa^2`$ need not equal the optical linewidth. The [single-OU result](science/colored-frequency.md) gives the uniform crossover to the Wiener limit.
 
-Define $`b^2(b^2+\kappa^2)=4FD`$, with $`b>0`$, and $`\tau=b^2/(b^2+\kappa^2)`$. The matching crossover is
+The [mixed Gaussian theorem](science/mixed-gaussian.md) extends both laws to a fixed finite collection of independent integrated Gaussian filter cascades with real positive damping rates. Define the comparison spectrum $`A(\omega)`$ as the stationary frequency spectrum divided by $`\omega^2`$ and $`b>0`$ by $`4F A(b)=1`$. For the stated class the sharp entropy-rate law is
 
 ```math
 \begin{aligned}
-s_1&=b[J(\tau)+o(1)],\quad F/b\to\infty,\\
-J(\tau)&=\frac1\pi\int_0^\infty
- h\!\left(\frac{1}{\sqrt{\tau u^4+(1-\tau)u^2}}\right)du.
+s_1&=\frac{1}{\pi}\int_0^\infty
+h(2\sqrt{F A(\omega)})\,d\omega+o(b),\\
+F/b&\longrightarrow\infty,
+\qquad h(z)=g\left(\frac{\sqrt{1+z^2}-1}{2}\right),\\
+g(n)&=(n+1)\log(n+1)-n\log n.
 \end{aligned}
 ```
 
-Here $`h(z)=g((\sqrt{1+z^2}-1)/2)`$ and $`g(n)=(n+1)\log(n+1)-n\log n`$. The duration limit is taken first. Together with the high-photon condition, the endpoint $`\tau\to0`$ recovers the Wiener law when frequency noise is effectively white on the entropy-producing bandwidth; $`\tau\to1`$ gives the quarter-power law. The [colored-frequency theorem and proof](science/colored-frequency.md) establish this uniform high-photon crossover by a fourth-order covariance precision and independent phase-and-frequency bridges.
+At fixed parameters the least smooth component with spectrum proportional to $`\omega^{-2m}`$ determines the entropy growth exponent $`1/(2m)`$. The proof gives its explicit leading constant.
 
-## Where the coefficients come from
+For a white-frequency floor on the OU source,
 
-In a coherent beam, the photon arrival times in the number basis have a Poisson distribution. Two possible arrival records acquire different phases along a given laser trajectory. Averaging their relative phase gives a kernel that can also be realized by overlaps between auxiliary coherent states. The auxiliary mixture has exactly the same nonzero eigenvalues as the optical field. Its mode variances give an upper bound on entropy. For the reverse bound, a Poisson central limit theorem shows that the modes contributing the leading entropy actually approach their Gaussian limits. The [model and spectral identity](science/beam-state.md), [upper bound](science/entropy-upper-bound.md), and [matching lower bound](science/entropy-lower-bound.md) give the argument in order.
+```math
+A(\omega)=\frac{\ell_{\mathrm w}}{\omega^2}
++\frac{D}{\omega^2(\omega^2+\kappa^2)} .
+```
 
-The results concern the entropy of the emitted field before a measurement. Both assume constant amplitude and pure phase noise, with either Wiener phase increments or stationary OU frequency noise. Neither requires a physical phase record. The colored theorem does not cover an additional white-noise floor, amplitude noise or arbitrary spectra. The [comparison with Wiseman and related work](references/RELATED_WORK.md) distinguishes these entropy laws from purity and detection statistics.
+Any fixed positive white component ultimately restores the square-root entropy law. At fixed positive $`D,\kappa`$, the singular crossover occurs at $`\ell_{\mathrm w}`$ of order $`\sqrt{D/F}`$. The mixed theorem supplies its coefficient as a spectral integral as well as the endpoint laws.
 
-## Learn and reproduce the result
+## Where the results come from
 
-The [Gaussian quantum information bridge](learning/GAUSSIAN_BRIDGE.md) connects coherent-state overlaps, covariance and thermal entropy to this optical field. The [30 milestones](learning/MILESTONES.md) follow the argument from the physical source through the Wiener result and colored crossover. Use the [verification guide](verification/README.md) to reproduce finite checks, the [bibliography](references/references.bib) for citations, and the [reading guide](llms.txt) to locate individual claims.
+The Gaussian phase ensemble is not a Gaussian optical state. An exact photon-configuration Gram construction transforms its entropy problem into one of auxiliary coherent-state mixtures driven by Poisson photon histories. Gaussian maximum entropy bounds each auxiliary mode. Conditioning phase and filter states at block endpoints accounts for inter-block correlations, and a finite-mode Poisson central limit proves sharpness. For telegraph noise the proof instead conditions on flip counts, uses the geometry of two independent random jump paths for a lower bound, and bounds the remaining within-bin entropy via Fourier modes. The exact Rényi-2 rate follows from the two-state relative sign.
+
+| Question | Scientific account |
+| --- | --- |
+| What is the field and its observable entropy? | [Beam state and spectral identity](science/beam-state.md) |
+| Why is the Wiener coefficient sharp? | [Upper bound](science/entropy-upper-bound.md) and [matching lower bound](science/entropy-lower-bound.md) |
+| How does a low-pass frequency source change the exponent? | [OU model and crossover](science/colored-frequency.md) |
+| What happens for mixtures of Gaussian filters? | [Mixed spectra, smoothness and white-floor crossover](science/mixed-gaussian.md) |
+| Why do equal optical spectra fail to fix entropy? | [Telegraph von Neumann law and exact purity](science/telegraph-phase.md) |
+| Which ingredients are inherited? | [Related work](references/RELATED_WORK.md) · [Bibliography](references/references.bib) |
+
+## Scope
+
+All states have constant intensity and pure conditional coherent amplitude, with no physical phase record supplied. The Gaussian results concern the specified finite cascades; neither arbitrary spectra nor amplitude noise is covered. Telegraph flips are ideal instantaneous phase modulations, not a model of finite-rise-time hardware. Matching first-order coherence and direct counting does not imply equality of higher-order phase-sensitive correlations. These are entropy laws for the unmeasured field, not detector-estimation rates. Multiply by Boltzmann's constant to convert nats per second to physical entropy per second.
+
+## Learn and reproduce
+
+The [Gaussian quantum information bridge](learning/GAUSSIAN_BRIDGE.md) connects coherent-state overlaps, covariance, thermal entropy and the count-conditioned telegraph proof to the field. The [30 milestones](learning/MILESTONES.md) develop the common model and both methods. Use the [verification guide](verification/README.md) to reproduce finite checks and the [reading guide](llms.txt) to locate individual claims.
 
 ## Purpose and contact
 

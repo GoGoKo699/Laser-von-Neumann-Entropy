@@ -12,7 +12,7 @@ Let $`F>0`$ be the photon flux and $`\ell>0`$ the phase-increment variance per u
 
 Natural logarithms give nats per unit time. Multiply by Boltzmann's constant for thermodynamic entropy units. The duration limit defining $`s_1`$ comes first. This choice allows a beam of arbitrarily small positive linewidth to lose memory of its initial phase. Wiseman obtained the coefficient one for the Rényi-2 entropy rate in this same high-coherence limit. The ratio of the two rates therefore tends to $`\pi/2`$. [Wiseman, *Entropy Flow of a Laser Beam*, Eqs. (1)–(5)](https://arxiv.org/pdf/2512.01230)
 
-This page and the following two bounds use the Wiener model. A different phase covariance from stationary low-pass frequency noise leads to the [colored-frequency crossover](colored-frequency.md); the Gram construction remains exact but the temporal precision operator changes order.
+This page and the following two bounds use the Wiener model. A different phase covariance from stationary low-pass frequency noise leads to the [colored-frequency crossover](colored-frequency.md); the Gram construction remains exact but the temporal precision operator changes order. [Mixed Gaussian phase noise](mixed-gaussian.md) treats a finite sum of such filter cascades and the singular white-frequency floor. [Telegraph phase noise](telegraph-phase.md) has the same Lorentzian spectrum as a matched Wiener source but requires a different entropy argument.
 
 ## A field on a finite time interval
 
