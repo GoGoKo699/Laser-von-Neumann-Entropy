@@ -176,7 +176,7 @@ At $`\tau=0`$, the original integral is $`J(0)=\pi/4`$. At $`\tau=1`$, integrate
 
 The boundary terms vanish due to the entropy bounds above. Multiplying by $`b\sim\sqrt2(FD)^{1/4}`$ gives the stated constant $`C_4`$.
 
-The crossover is therefore controlled by where the entropy-producing Fourier modes sit relative to the low-pass noise bandwidth. A single long-time diffusion coefficient or Poisson detection record cannot determine the entropy flow of all such constant-intensity beams. The theorem relies on the specified low-pass frequency spectrum at all frequencies contributing the entropy. An additional white frequency-noise floor, high-frequency resonances or amplitude noise change that model; their entropy rates are not established here. No claim is made about a detector-estimation rate, microscopic laser thermodynamics, or an arbitrary frequency-noise spectrum outside this OU family.
+The crossover is therefore controlled by where the entropy-producing Fourier modes sit relative to the low-pass noise bandwidth. A single long-time diffusion coefficient or Poisson detection record cannot determine the entropy flow of all such constant-intensity beams. The theorem relies on the specified low-pass frequency spectrum at all frequencies contributing the entropy. An additional white frequency-noise floor changes this one-component model; the [mixed Gaussian theorem](mixed-gaussian.md#white-frequency-floor-on-an-ou-frequency-source) resolves that case. General high-frequency resonances or amplitude noise remain outside these results. No claim is made about a detector-estimation rate, microscopic laser thermodynamics, or an arbitrary frequency-noise spectrum outside this OU family.
 
 ## Attribution and comparison
 

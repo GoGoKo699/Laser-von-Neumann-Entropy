@@ -1,11 +1,13 @@
 # Reproduce the entropy-flow checks
 
-From the repository root, run the following commands with Python 3, NumPy and SciPy installed. It prints the checked values and exits with an assertion failure if a comparison exceeds its tolerance. The calculation is deterministic.
+From the repository root, run the following commands with Python 3, NumPy and SciPy installed. It prints the checked values and exits with an assertion failure if a comparison exceeds its tolerance. The checks use deterministic evaluation and fixed-seed numerical quadrature.
 
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/check_entropy_flow.py
 python verification/check_colored_frequency.py
+python verification/check_mixed_gaussian.py
+python verification/check_telegraph_phase.py
 ```
 
 ## Wiener proof checks
@@ -34,3 +36,28 @@ The second script verifies the covariance-precision comparison independently of 
 | Shifted spectral sums | At seven crossover parameters, finite sums omitting the first two sine modes approach the comparison integral from below; a finite frequency cutoff is retained. |
 
 All these calculations are deterministic floating-point checks of finite matrices, covariance identities and integrals. They are not interval-certified numerical bounds on the actual beam entropy and do not establish the uniform high-photon limit on their own. The [colored-frequency proof](../science/colored-frequency.md) supplies the domain interlacing and mode-limit argument.
+
+## Mixed Gaussian spectral checks
+
+The mixed-spectrum script compares several finite-cascade models, including a third-order integrated phase and a fourth-order comparison.
+
+| Calculation | Numerical diagnostic |
+| --- | --- |
+| Summed covariance interlacing | Truncate multiple sine covariances at 100 modes, restrict each by its odd derivative endpoint constraints and add them. Check the eigenvalue shifts against the sum on the unrestricted sine basis; test the eigenfunction energy inequality used in the uniform Poisson limit. |
+| Independent order-three bridge | Initialize the two derivative variables in their stationary Gaussian state via the continuous Lyapunov equation. Integrate their linear state-space dynamics and condition the initial derivatives and final state. Compare against sine covariances with endpoint derivatives conditioned: relative maximal entry errors at 128, 512 and 2048 modes are approximately 3.82e-6, 5.98e-8 and 9.35e-10. |
+| Smoothness constants | Evaluate the positive-frequency integral and the independently transformed integral for orders 1–4. The first two coefficients are 1.570796326795 and 1.198140234736, and agree with the earlier Wiener and OU calculations. |
+| Mixed white floor | At four normalized floor strengths, solve the defining equation for the bandwidth, check the spectral shape bounds, and compare the finite positive-frequency integral with the limiting integral at increasing flux. At the largest tested flux the normalized discrepancy is below 0.001. |
+
+The script checks finite covariance identities and spectral integrals. It does not numerically calculate the actual non-Gaussian field entropy. The uniform interlacing, eigenfunction estimates and Poisson convergence are proved in [the mixed Gaussian account](../science/mixed-gaussian.md).
+
+## Telegraph-phase checks
+
+| Calculation | Numerical diagnostic |
+| --- | --- |
+| Matched spectrum | Compare the Poisson parity generating function against the matched Wiener decay at four lag values. |
+| Conditional purity | Construct the sorted union of two independent lists of uniform flip times by fixed-seed Sobol quadrature. Compare alternating-gap lengths and their conditional purities with the beta-distribution integral and confluent hypergeometric formula at four flip counts and three optical scales. The maximum quadrature discrepancy is below 0.0004. Check the factorial upper bound analytically used in the proof. |
+| Exact two-state purity | Independently sum over the Poisson number of combined flips, using the beta laws for alternating gaps with both even and odd total counts; compare the resulting finite-time purities with the two-state matrix exponential and its eigenvalue. |
+| Fourier bound | Integrate coefficients of prescribed piecewise constant signs in closed form, compare the stated decay bound, and test the partial Parseval energy. |
+| Initial global phase | Integrate squared-overlap ratios over the relative phase for multiple disagreement spans and photon numbers; check the analytic lower bound used to preserve the Rényi-2 rate. |
+
+The tests use finite matrices, scalar quadrature and representative piecewise sign functions. They do not replace the continuum proof of the additive-order von Neumann entropy bounds or determine higher-order coherence for a real phase modulator. See [the telegraph-phase theorem](../science/telegraph-phase.md).

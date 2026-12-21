@@ -1,19 +1,27 @@
 # Von Neumann entropy flow of a laser beam
 
-An ideal constant-flux coherent field with Wiener phase diffusion has a von Neumann entropy rate asymptotic to (π/2)√(Fℓ) nats per second. Take long observation at fixed flux F and linewidth ℓ, then high coherence F/ℓ → ∞. For stationary low-pass OU frequency noise at fixed κ,D, the rate instead grows as 1.198140234736(FD)^(1/4); the uniform crossover is s/b = J(τ)+o(1) as F/b → ∞, with b²(b²+κ²)=4FD and τ=b²/(b²+κ²). The colored model matches long-time phase variance rate ℓ=D/κ², not necessarily optical linewidth.
+The repository studies the entropy rate of ideal constant-flux traveling coherent fields averaged over unobserved phase histories. Duration tends to infinity before the stated high-flux limit; rates use nats per second.
+
+- Spectrum-equivalent Wiener and Poisson π-phase-flip beams: choose Wiener angular linewidth ℓ=4λ for the flip rate λ, so first-order coherence and direct photon-counting statistics agree exactly. At F/λ→∞ their von Neumann rates are respectively π√(Fλ) and λ log(F/λ)+O(λ). The telegraph Rényi-2 rate is exactly 2λ+2F−2√(λ²+F²), approaching 2λ.
+- Wiener phase variance ℓt gives s₁∼(π/2)√(Fℓ), versus Wiseman's same-beam leading Rényi-2 rate √(Fℓ).
+- For stationary OU frequency noise at fixed κ,D, s₁∼1.198140234736(FD)^(1/4). The uniform single-OU crossover uses b²(b²+κ²)=4FD, τ=b²/(b²+κ²), F/b→∞; D/κ² describes long-time phase variance growth, not necessarily optical linewidth.
+- For independent finite Gaussian filter cascades, 4F A(b)=1 and F/b→∞ give s₁=(1/π)∫h(2√(F A(ω)))dω+o(b), where A is the comparison phase spectrum. At fixed parameters the least smooth component with high-frequency A(ω)∝ω^(−2m) sets exponent 1/(2m). A positive white floor restores the Wiener exponent with mixed crossover at ℓw≈√(D/F) for fixed D,κ.
 
 ## Scientific route
 
-- [Overview](README.md) — physical question, result and order of limits.
-- [Beam state](science/beam-state.md) — continuous temporal modes, phase averaging, photon configurations and the isospectral auxiliary state.
-- [Entropy upper bound](science/entropy-upper-bound.md) — Poisson variances, Gaussian extremality and the coefficient integral.
-- [Entropy lower bound](science/entropy-lower-bound.md) — block conditioning, the finite-mode central limit and the removal of cutoffs.
-- [Colored frequency noise](science/colored-frequency.md) — model, sharp fourth-order covariance law, phase-and-frequency bridges, uniform crossover and scope.
-- [Prior work](references/RELATED_WORK.md) — what the earlier purity result measures and which parts of the argument are inherited.
-- [Bibliography](references/references.bib) — citable sources.
+- [Overview](README.md) — claims and domains.
+- [Beam state](science/beam-state.md) — continuum temporal modes, Poisson photon configurations and isospectral auxiliary state.
+- [Entropy upper bound](science/entropy-upper-bound.md) — covariance bound and coefficient integral.
+- [Entropy lower bound](science/entropy-lower-bound.md) — block conditioning, finite-mode central limit and the order of removing cutoffs.
+- [Colored frequency](science/colored-frequency.md) — OU phase/frequency bridge precision and sharp crossover.
+- [Mixed Gaussian spectra](science/mixed-gaussian.md) — finite cascade, summed covariance ranks, uniform mode convergence, smoothness constants and white floor.
+- [Telegraph phase](science/telegraph-phase.md) — exact matched spectrum, conditional count and jump geometry bounds, exact Rényi-2 rate, initial-phase overhead and scope.
+- [Prior work](references/RELATED_WORK.md) and [bibliography](references/references.bib) — inherited methods, existing physical models, and different entropy observables.
 
-## Learning and reproduction
+## Learn and reproduce
 
-- [Gaussian quantum information bridge](learning/GAUSSIAN_BRIDGE.md) — notation, overlap, covariance and entropy.
-- [Thirty milestones](learning/MILESTONES.md) — prerequisites and understanding targets.
-- [Verification](verification/README.md) — reproducible checks and their limits.
+- [Gaussian quantum information bridge](learning/GAUSSIAN_BRIDGE.md) — one review, coherent-state overlap and the oscillator entropy.
+- [Thirty milestones](learning/MILESTONES.md) — prerequisites, Gaussian and telegraph proofs and conclusions.
+- [Verification](verification/README.md) — commands, deterministic numerical diagnostics and their limits.
+
+The field is not assumed Gaussian. The telegraph idealization assumes instantaneous flips; all models assume constant intensity and no supplied phase record. No general noise spectrum, hardware implementation or detector estimator is covered.
