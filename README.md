@@ -40,6 +40,12 @@ s_{2,\pi}=2\lambda+2F-2\sqrt{\lambda^2+F^2}.
 
 The von Neumann-to-Rényi-2 rate ratio for Wiener noise tends to $`\pi/2`$. For the telegraph source it instead grows without bound. Its entropy is primarily set by the increasing temporal resolution of a finite rate of phase jumps.
 
+## A test with weak polarized pulses
+
+The [trine memory benchmark](https://github.com/GoGoKo699/Trine-Pulse-Memory-Benchmark) asks how often a collective measurement can return the correct polarization using only classical storage. Sample the two matched carrier phases once per slot, then encode independent trine labels in fresh pulses. At $`\ell=4\lambda=c\mu^2`$ in slot units, with fixed $`c\gt0`$ and brightness $`\mu\to0`$, both laws allow every yield $`o(\mu)`$ at vanishing mean infidelity among returns. Neither allows a positive linear yield, even with postselection.
+
+The [hidden half turn](science/phase-excursions.md) explains why. Gaussian ramps and two randomly placed extra flips have different likelihood costs, but both can hide the change on the scale needed for the memory test. All pilots count. The result concerns a discrete preparation experiment and leaves the continuum entropy comparison intact.
+
 ## Gaussian phase noise and its crossovers
 
 For Wiener phase diffusion alone,
