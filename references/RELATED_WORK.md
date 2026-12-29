@@ -38,4 +38,10 @@ The colored-frequency model of Kippenberg et al. is one member of the Gaussian c
 
 Bhatia, Jain and Sengupta derive entropy-rate expressions for certain genuinely stationary Gaussian quantum processes via a symplectic Szegő-type theorem. [Bhatia, Jain and Sengupta (2020 preprint)](https://arxiv.org/abs/2006.11829). Such formulas do not identify the entropy rate of the random-phase coherent ensemble: its exact optical state is a non-Gaussian mixture, with a non-Gaussian Poisson auxiliary state even for Gaussian phase. The upper integral and uniform lower-bound proof therefore have separate roles. The result here fixes the least-smooth Gaussian component's leading constant, and quantifies when even a vanishing white-frequency contribution restores the Wiener scaling.
 
+## Beyond a matched spectrum
+
+The [phase grid in Quantum Phase Drift Capacity](https://github.com/GoGoKo699/Quantum-Phase-Drift-Capacity/blob/befea60861540dff3ee5fecb29f1dab347e70d02/science/growing-diagnostics.md) supplies the signed Fourier differentiation weights, their split into positive jump laws, their tail bound and the suffix-charge argument. Its Eqs. G3–G9 use an additional small common diffusion. The [time-stamped entanglement analysis](https://github.com/GoGoKo699/Quantum-Timestamped-Entanglement/blob/8203b782666fa766e27f6567fa130ab1564d0e9f/science/matched-phase-diagnostics.md) treats a Poisson stream of discrete pairs and their distillable entanglement at known arrival times. Those rates concern different quantum systems.
+
+Here the [unmeasured continuum field](../science/matched-correlations.md) has no supplied timestamps. Removing the common diffusion leaves a pure jump source. Conditioning on the ordered marks extends the telegraph overlap bound to odd phase steps. The upper bound resolves each jump according to its chord and controls the residual optical modes even when timing cells overlap. Together they determine an entropy separation uniform in the prescribed correlation order.
+
 [Bibliography](references.bib) · [Project overview](../README.md)

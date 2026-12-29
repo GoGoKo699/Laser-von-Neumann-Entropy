@@ -7,6 +7,8 @@ The repository studies the entropy rate of ideal constant-flux traveling coheren
 - For stationary OU frequency noise at fixed κ,D, s₁∼1.198140234736(FD)^(1/4). The uniform single-OU crossover uses b²(b²+κ²)=4FD, τ=b²/(b²+κ²), F/b→∞; D/κ² describes long-time phase variance growth, not necessarily optical linewidth.
 - For independent finite Gaussian filter cascades, 4F A(b)=1 and F/b→∞ give s₁=(1/π)∫h(2√(F A(ω)))dω+o(b), where A is the comparison phase spectrum. At fixed parameters the least smooth component with high-frequency A(ω)∝ω^(−2m) sets exponent 1/(2m). A positive white floor restores the Wiener exponent with mixed crossover at ℓw≈√(D/F) for fixed D,κ.
 
+- For any integer r≥1, a phase-grid jump beam and a different jump beam with unit Brownian diffusion have equal direct count laws and optical moments up to r creations and r annihilations at arbitrary times. At F/r⁴→∞ the former has s₁=(r²/4)[log(F/r⁴)+O(1)] and the latter s₁∼(π/2)√F. The pair depends on r. The first different balanced moment has order r+1.
+
 ## Scientific route
 
 - [Overview](README.md) — claims and domains.
@@ -16,6 +18,7 @@ The repository studies the entropy rate of ideal constant-flux traveling coheren
 - [Colored frequency](science/colored-frequency.md) — OU phase/frequency bridge precision and sharp crossover.
 - [Mixed Gaussian spectra](science/mixed-gaussian.md) — finite cascade, summed covariance ranks, uniform mode convergence, smoothness constants and white floor.
 - [Telegraph phase](science/telegraph-phase.md) — exact matched spectrum, conditional count and jump geometry bounds, exact Rényi-2 rate, initial-phase overhead and scope.
+- [Matched higher correlations](science/matched-correlations.md) — harmonic construction, odd differences, jump-dependent binning and the growing-order limit.
 - [Prior work](references/RELATED_WORK.md) and [bibliography](references/references.bib) — inherited methods, existing physical models, and different entropy observables.
 
 ## Learn and reproduce

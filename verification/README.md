@@ -8,6 +8,7 @@ python verification/check_entropy_flow.py
 python verification/check_colored_frequency.py
 python verification/check_mixed_gaussian.py
 python verification/check_telegraph_phase.py
+python verification/check_matched_correlations.py
 ```
 
 ## Wiener proof checks
@@ -61,3 +62,7 @@ The script checks finite covariance identities and spectral integrals. It does n
 | Initial global phase | Integrate squared-overlap ratios over the relative phase for multiple disagreement spans and photon numbers; check the analytic lower bound used to preserve the Rényi-2 rate. |
 
 The tests use finite matrices, scalar quadrature and representative piecewise sign functions. They do not replace the continuum proof of the additive-order von Neumann entropy bounds or determine higher-order coherence for a real phase modulator. See [the telegraph-phase theorem](../science/telegraph-phase.md).
+
+## Growing correlation order
+
+[The matched-correlation check](check_matched_correlations.py) reconstructs the signed weights by discrete Fourier transform and independently builds the two generators from the sine formula. At orders 1, 2, 3, 8, 31 and 128 the matched generators agree within 2 × 10⁻⁹. The next difference is minus twice the order. The script enumerates 7,676 mark sequences and interleavings through four jumps at grid half-sizes 1–3 and integrates the beta bound at three flux ratios. Finally it integrates a displaced waveform piece by piece on overlapping timing cells whose coarse ordering changes. Through Fourier index 16 the largest amplitude divided by its bound is about 0.156. These finite tests target the signs, spacings and within-cell estimate in the [proof](../science/matched-correlations.md).
