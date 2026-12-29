@@ -9,6 +9,7 @@ python verification/check_colored_frequency.py
 python verification/check_mixed_gaussian.py
 python verification/check_telegraph_phase.py
 python verification/check_matched_correlations.py
+python verification/check_excursions.py
 ```
 
 ## Wiener proof checks
@@ -66,3 +67,7 @@ The tests use finite matrices, scalar quadrature and representative piecewise si
 ## Growing correlation order
 
 [The matched-correlation check](check_matched_correlations.py) reconstructs the signed weights by discrete Fourier transform and independently builds the two generators from the sine formula. At orders 1, 2, 3, 8, 31 and 128 the matched generators agree within 2 × 10⁻⁹. The next difference is minus twice the order. The script enumerates 7,676 mark sequences and interleavings through four jumps at grid half-sizes 1–3 and integrates the beta bound at three flux ratios. Finally it integrates a displaced waveform piece by piece on overlapping timing cells whose coarse ordering changes. Through Fourier index 16 the largest amplitude divided by its bound is about 0.156. These finite tests target the signs, spacings and within-cell estimate in the [proof](../science/matched-correlations.md).
+
+## Hidden phase changes
+
+`python verification/check_excursions.py` integrates the Gaussian likelihood and its square by Hermite quadrature. It enumerates Poisson count vectors on short flanks and inserts a flip at each possible edge to check the random insertion law. It also compares the label average, pilot moments and accepted infidelity with direct small-sector amplitudes. These finite diagnostics accompany the [change of measure](../science/phase-excursions.md). The vanishing-error theorem uses the full path argument.

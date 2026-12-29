@@ -21,6 +21,8 @@ The repository studies the entropy rate of ideal constant-flux traveling coheren
 - [Matched higher correlations](science/matched-correlations.md) — harmonic construction, odd differences, jump-dependent binning and the growing-order limit.
 - [Prior work](references/RELATED_WORK.md) and [bibliography](references/references.bib) — inherited methods, existing physical models, and different entropy observables.
 
+- [Hidden half turns](science/phase-excursions.md) — discrete trine pulses driven by the matched carriers. At fixed positive κ/μ² every o(μ) yield is attainable with vanishing accepted infidelity as brightness goes to zero. No linear yield survives. The trine project gives the selective memory proof.
+
 ## Learn and reproduce
 
 - [Gaussian quantum information bridge](learning/GAUSSIAN_BRIDGE.md) — one review, coherent-state overlap and the oscillator entropy.
