@@ -1,8 +1,21 @@
 # Von Neumann entropy flow of a laser beam
 
-**Can the spectrum of a laser determine how much quantum entropy it emits each second?** No. Two constant-flux coherent beams with identical Lorentzian spectra and identical direct photon-counting statistics can carry parametrically different quantum entropy. Even among Gaussian phase processes, the frequency-noise structure determines the entropy exponent and its crossover.
+**How much can two laser beams agree on while emitting different amounts of quantum entropy?** Fix any finite optical correlation order. Two beams can agree through that order at every choice of times, have identical direct photon-counting statistics, and still have entropy rates growing logarithmically and as the square root of flux.
 
 The field is a mixture of coherent states conditioned on an unknown phase trajectory. Photon flux $`F`$ is fixed. We take duration to infinity first, then the stated high-flux or high-coherence limit. The entropy rates $`s_1`$ (von Neumann) and $`s_2`$ (Rényi-2) use natural logarithms.
+
+## Matching higher correlations
+
+In [the construction](science/matched-correlations.md), beam A has Brownian phase motion and jumps by even multiples of $`\pi/r`$. Beam B has only odd-multiple jumps. Fourier weights on a grid of $`2r`$ phases make the two sources agree on every normally ordered moment with up to $`r`$ creations and $`r`$ annihilations. The first distinguishing balanced order is $`r+1`$.
+
+In units where A's Brownian variance rate is one, let $`X=F/r^4`$. For $`X\to\infty`$ the von Neumann rates satisfy
+
+```math
+s_{\rm A}\sim\frac{\pi}{2}\sqrt F,\qquad
+s_{\rm B}=\frac{r^2}{4}\,[\log X+O(1)].
+```
+
+The separation persists for a growing order $`r=o(F^{1/4})`$. Each choice of order specifies a pair of sources. A jump by a small angle is harder to time than a half turn. Resolving jumps on a time grid adapted to their individual angles is what allows the estimate to hold uniformly.
 
 ## Identical Lorentzian spectra
 
@@ -79,11 +92,12 @@ The Gaussian phase ensemble is not a Gaussian optical state. An exact photon-con
 | How does a low-pass frequency source change the exponent? | [OU model and crossover](science/colored-frequency.md) |
 | What happens for mixtures of Gaussian filters? | [Mixed spectra, smoothness and white-floor crossover](science/mixed-gaussian.md) |
 | Why do equal optical spectra fail to fix entropy? | [Telegraph von Neumann law and exact purity](science/telegraph-phase.md) |
+| Can higher optical moments fix the entropy? | [Matched correlations and entropy for growing orders](science/matched-correlations.md) |
 | Which ingredients are inherited? | [Related work](references/RELATED_WORK.md) · [Bibliography](references/references.bib) |
 
 ## Scope
 
-All states have constant intensity and pure conditional coherent amplitude, with no physical phase record supplied. The Gaussian results concern the specified finite cascades; neither arbitrary spectra nor amplitude noise is covered. Telegraph flips are ideal instantaneous phase modulations, not a model of finite-rise-time hardware. Matching first-order coherence and direct counting does not imply equality of higher-order phase-sensitive correlations. These are entropy laws for the unmeasured field, not detector-estimation rates. Multiply by Boltzmann's constant to convert nats per second to physical entropy per second.
+All states have constant intensity and pure conditional coherent amplitude, with no physical phase record supplied. The Gaussian results concern the specified finite cascades; neither arbitrary spectra nor amplitude noise is covered. All phase jumps are instantaneous. Finite-rise-time hardware requires separate analysis. Matching first-order coherence and direct counting does not imply equality of higher-order phase-sensitive correlations. These are entropy laws for the unmeasured field, not detector-estimation rates. Multiply by Boltzmann's constant to convert nats per second to physical entropy per second.
 
 ## Learn and reproduce
 
